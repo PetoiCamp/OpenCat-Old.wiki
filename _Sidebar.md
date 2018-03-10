@@ -1,9 +1,10 @@
 # Table of Contents
 * Introduction
 * Framework of hardware
-* Control flow and communication
-* Motion module and test
+* Control hierarchy and communication
+* Motion module, calibration and test
 * Sensors and test
 * Sensor Fusion and perception
+* Programming movement
 * Behaviors(TBD)
 * Appendix
