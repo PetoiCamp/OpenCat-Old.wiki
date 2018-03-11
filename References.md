@@ -1,11 +1,15 @@
-Servo Driver for Arduino
+* Pulse-Width Modulation (PWM) 
+ https://en.wikipedia.org/wiki/Pulse-width_modulation
 
-https://learn.adafruit.com/16-channel-pwm-servo-driver/overview
+* Servo Driver for Arduino
 
-MPU6050 with calibration
+ https://learn.adafruit.com/16-channel-pwm-servo-driver/overview
 
-Infrared Remote
+* MPU6050 with calibration
 
-Inverse kinematics
+* Infrared remote
 
-https://en.wikipedia.org/wiki/Inverse_kinematics
+* Inverse kinematics
+
+ https://en.wikipedia.org/wiki/Inverse_kinematics
+
