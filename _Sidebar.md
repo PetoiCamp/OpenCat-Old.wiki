@@ -7,4 +7,5 @@
 * Sensor Fusion and perception
 * Programming movement
 * Behaviors(TBD)
+* References
 * Appendix
