@@ -7,5 +7,5 @@
 * Sensor Fusion and perception
 * Programming movement
 * Behaviors(TBD)
-* References
+[* References](https://github.com/PetoiCamp/OpenCat/wiki/References)
 * Appendix
