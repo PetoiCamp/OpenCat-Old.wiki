@@ -1,4 +1,5 @@
 # Table of Contents
+* [Home](https://github.com/PetoiCamp/OpenCat/wiki)
 * Introduction
 * Framework of hardware
 * Control hierarchy and communication
