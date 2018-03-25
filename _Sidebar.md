@@ -1,5 +1,6 @@
 # Table of Contents
 * [Home](https://github.com/PetoiCamp/OpenCat/wiki)
+* [Assembling instructions (mini kit)](https://github.com/PetoiCamp/OpenCat/wiki/Assembling-instructions-(mini-kit))
 * Introduction
 * Framework of hardware
 * Control hierarchy and communication
