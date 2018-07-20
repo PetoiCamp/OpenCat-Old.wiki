@@ -13,3 +13,7 @@
 * Inverse kinematics
 
  https://en.wikipedia.org/wiki/Inverse_kinematics
+
+* Config RasPi's serial port for communication with Arduino
+
+ https://www.instructables.com/id/Read-and-write-from-serial-port-with-Raspberry-Pi/
