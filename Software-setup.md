@@ -73,4 +73,4 @@ pro.menu.cpu.16MHzatmega328.build.f_cpu=16000000L
 4. Restart your Arduino IDE. In **Tools->Boards**, select **Arduino Pro or Pro Mini**. You should find **ATmega328P (5V, 20 MHz)** in **Processor** menu.
 
 ## 4. Download OpenCat
-Download a fresh ​OpenCat repository from GitHub. Open any **test*.ino** sketch with **test** prefix. Choose board as **Arduino Pro or Pro Mini** and​ compile. There should be no error messages. Upload the sketch to your board and you should see messages in the serial monitor. 
+Download a fresh ​OpenCat repository from GitHub. Open any **testX.ino** sketch with **test** prefix. Choose board as **Arduino Pro or Pro Mini** and​ compile. There should be no error messages. Upload the sketch to your board and you should see messages in the serial monitor. Make sure that your baudrate setting (57600) and board frequency(16MHz or 20MHz) matches with the configuration. 
