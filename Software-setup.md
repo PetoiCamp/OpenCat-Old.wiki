@@ -19,7 +19,7 @@ Windows location:
 
 You should find a **boards.txt** already there. 
 
-2. Make a copy of **boards.txt** in case you want to roll back. Edit boards.txt with admin privilege. Insert the **## Arduino Pro or Pro Mini (5V, 20 MHz) w/ ATmega328P** code block. Save and quit your editor. 
+2. Make a copy of **boards.txt** in case you want to roll back. Edit **boards.txt** with admin privilege. Insert the **## Arduino Pro or Pro Mini (5V, 20 MHz) w/ ATmega328P** code block. Save and quit your editor. 
 ```
 ##############################################################
 
