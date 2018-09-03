@@ -9,5 +9,9 @@
 * Sensor Fusion and perception
 * Programming movement
 * Behaviors(TBD)
+***
+* [Software setup](https://github.com/PetoiCamp/OpenCat/wiki/Software-setup)
+* Hardware setup (Mini)
+* Hardware setup (Kitty)
 * [References](https://github.com/PetoiCamp/OpenCat/wiki/References)
 * Appendix
