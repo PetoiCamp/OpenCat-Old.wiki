@@ -12,6 +12,7 @@ Go to https://github.com/jrowberg/i2cdevlib, download the zip file and unzip. Fi
 Add board "Arduino Pro or Pro Mini (5V, 20 MHz) w/ ATmega328P" in Arduino IDE. 
 
 1. Locate the files
+
 Mac location: /Users/**UserName**/Library/Arduino15/packages/arduino/hardware/avr/**version#**/
 
 Windows location: 
