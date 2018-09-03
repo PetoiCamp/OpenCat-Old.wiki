@@ -1,0 +1,75 @@
+# 1. Downloads and installations. 
+
+Note: If​ you have previously added other libraries and see error message "XXX library is already installed", ​​​​delete the previous libraries on your computer first (instruction:​​ https://stackoverflow.com/questions/16752806/how-do-i-remove-a-library-from-the-arduino-environment). I would recommend you delete them before adding, including your modified CatMini contents.
+
+## 1. Install through library manager
+Go to the library manager of Arduino IDE (instruction: https://www.arduino.cc/en/Guide/Libraries), search and install Adafruit PWM servo driver and IRremote.
+
+## 2. Install by adding .ZIP library
+Go to https://github.com/jrowberg/i2cdevlib, download the zip file and unzip. Find MPU6050/ and I2Cdev/ ​in​ the Arduino folder. ​Add their .ZIP library one by one.​
+
+## 3. Add 20Mhz board (only for Petoi's dedicated 20Mhz board coming with the kit) 
+Add board "Arduino Pro or Pro Mini (5V, 20 MHz) w/ ATmega328P" in Arduino IDE. 
+
+1. Locate the files
+Mac location: /Users/**UserName**/Library/Arduino15/packages/arduino/hardware/avr/**version#**/
+
+Windows location: 
+
+You should find a **boards.txt** already there. 
+
+2. Make a copy of **boards.txt** in case you want to roll back. Edit boards.txt with admin privilege. Insert the **## Arduino Pro or Pro Mini (5V, 20 MHz) w/ ATmega328P** code block. Save and quit your editor. 
+```
+##############################################################
+
+pro.name=Arduino Pro or Pro Mini
+
+pro.upload.tool=avrdude
+pro.upload.protocol=arduino
+
+pro.bootloader.tool=avrdude
+pro.bootloader.unlock_bits=0x3F
+pro.bootloader.lock_bits=0x0F
+
+pro.build.board=AVR_PRO
+pro.build.core=arduino
+pro.build.variant=eightanaloginputs
+
+## Arduino Pro or Pro Mini (5V, 20 MHz) w/ ATmega328P
+## --------------------------------------------------
+pro.menu.cpu.20MHzatmega328=ATmega328P (5V, 20 MHz)
+
+pro.menu.cpu.20MHzatmega328.upload.maximum_size=30720
+pro.menu.cpu.20MHzatmega328.upload.maximum_data_size=2048
+pro.menu.cpu.20MHzatmega328.upload.speed=57600
+
+pro.menu.cpu.20MHzatmega328.bootloader.low_fuses=0xFF
+pro.menu.cpu.20MHzatmega328.bootloader.high_fuses=0xDA
+pro.menu.cpu.20MHzatmega328.bootloader.extended_fuses=0xFD
+pro.menu.cpu.20MHzatmega328.bootloader.file=atmega/ATmega328_20MHz.hex
+
+pro.menu.cpu.20MHzatmega328.build.mcu=atmega328p
+pro.menu.cpu.20MHzatmega328.build.f_cpu=20000000L
+
+## Arduino Pro or Pro Mini (5V, 16 MHz) w/ ATmega328P
+## --------------------------------------------------
+pro.menu.cpu.16MHzatmega328=ATmega328P (5V, 16 MHz)
+
+pro.menu.cpu.16MHzatmega328.upload.maximum_size=30720
+pro.menu.cpu.16MHzatmega328.upload.maximum_data_size=2048
+pro.menu.cpu.16MHzatmega328.upload.speed=57600
+
+pro.menu.cpu.16MHzatmega328.bootloader.low_fuses=0xFF
+pro.menu.cpu.16MHzatmega328.bootloader.high_fuses=0xDA
+pro.menu.cpu.16MHzatmega328.bootloader.extended_fuses=0xFD
+pro.menu.cpu.16MHzatmega328.bootloader.file=atmega/ATmegaBOOT_168_atmega328.hex
+
+pro.menu.cpu.16MHzatmega328.build.mcu=atmega328p
+pro.menu.cpu.16MHzatmega328.build.f_cpu=16000000L
+```
+3. Download [ATmega328_20MHz.hex](https://github.com/PetoiCamp/OpenCat/tree/master/resources/20MHzBoard) and put it in your Arduino folder ./bootloaders/atmega/. You should see other bootloaders with .hex suffix in the save folder.
+
+4. Restart your Arduino IDE. In **Tools->Boards**, select **Arduino Pro or Pro Mini**. You should find **ATmega328P (5V, 20 MHz)** in **Processor** menu.
+
+## 4. Download OpenCat
+Download a fresh ​OpenCat repository from GitHub. Open any **test*.ino** sketch with **test** prefix. Choose board as **Arduino Pro or Pro Mini** and​ compile. There should be no error messages. Upload the sketch to your board and you should see messages in the serial monitor. 
