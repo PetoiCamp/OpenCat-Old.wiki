@@ -15,7 +15,7 @@ Add board "Arduino Pro or Pro Mini (5V, 20 MHz) w/ ATmega328P" in Arduino IDE.
 
 Mac location: /Users/**UserName**/Library/Arduino15/packages/arduino/hardware/avr/**version#**/
 
-Windows location: 
+Windows location: C:\Program Files(x86)\Arduino\hardware\arduino\avr\
 
 You should find a **boards.txt** already there. 
 
