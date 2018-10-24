@@ -10,7 +10,6 @@
 * Behaviors(TBD)
 ***
 * [Software setup](https://github.com/PetoiCamp/OpenCat/wiki/Software-setup)
-* [Hardware setup (Mini)](https://github.com/PetoiCamp/OpenCat/wiki/Assembling-instructions-(nybble-kit))
-* Hardware setup (Kitty)
+* [Hardware setup (Nybble)](https://github.com/PetoiCamp/OpenCat/wiki/Assembling-instructions-(nybble-kit))
 * [References](https://github.com/PetoiCamp/OpenCat/wiki/References)
 * Appendix
