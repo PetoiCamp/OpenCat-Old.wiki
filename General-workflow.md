@@ -15,6 +15,7 @@ Here I will very briefly describe the workflow of Nybble from assembling to test
 7. Read documentation and understand how to add new skills to **Instinct.h**.
 8. Understand parameters in **OpenCat.h** for research purposes.
 9. Mess up with the existing code and hardware. Share your codes and setups with the community. 
+
 Have fun!
 
 
