@@ -11,7 +11,7 @@ Here I will very briefly describe the workflow of Nybble from assembling to test
 3. Setup Arduino IDE to support NyBoard V0 (equivalent to Arduino Pro mini, 5V/20 MHz)
 4. Upload **WriteInstinct.ino**, save constants and calibrate sensors.
 5. Calibrate servos and attach all limbs to the body.
-6. Upload **Nybble.ino** and remote control it with the infrared remote.
+6. Upload **Nybble.ino** and play with Nybble using the infrared remote.
 7. Read documentation and understand how to add new skills to **Instinct.h**.
 8. Understand parameters in **OpenCat.h** for researching purposes.
 9. Mess up with the existing code and hardware. Have fun!
