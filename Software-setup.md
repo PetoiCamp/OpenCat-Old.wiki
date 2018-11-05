@@ -1,4 +1,4 @@
-# 1. Downloads and installations. 
+# 1. Downloads and installations
 
 Note: If​ you have previously added other libraries and see error message "XXX library is already installed", ​​​​I would recommend you delete them first (instruction:​​ https://stackoverflow.com/questions/16752806/how-do-i-remove-a-library-from-the-arduino-environment). Due to different configurations of your Arduino IDE installation, if you see any error messages regarding missing libraries during later compiling, just google it and install to your IDE. 
 
@@ -74,3 +74,17 @@ pro.menu.cpu.16MHzatmega328.build.f_cpu=16000000L
 
 ## 4. Download OpenCat
 Download a fresh ​OpenCat repository from GitHub. Open any **testX.ino** sketch with **test** prefix. Choose board as **Arduino Pro or Pro Mini** and​ compile. There should be no error messages. Upload the sketch to your board and you should see messages in the serial monitor. Make sure that your baudrate setting (57600) and board frequency(16MHz or 20MHz) matches with the configuration. 
+
+## 5. Config Raspberry Pi serial port (optional)
+[A good tutorial on Instructable](https://www.instructables.com/id/Read-and-write-from-serial-port-with-Raspberry-Pi/)
+
+In Pi's terminal, type ```sudo raspi-config```.
+
+Under **Interface** option, find **Serial**. Disabled the serial login shell and enable the serial interface.
+
+If you plug Pi into NyBoard's 2x5 socket, the serial should be automatically connected. Otherwise pay attention to the Rx and Tx pins on your own Ai chip, and its voltage rating. The Rx on your chip should connect to the Tx of NyBoard, and Tx should connect to Rx.
+
+# 2. Arduino IDE as interface
+With the FTDI to USB chip connecting NyBoard and Arduino IDE, you have the ultimate interface to communicate with NyBoard and even change every byte on it. 
+
+I have define a set of serial communication token for NyBoard:
