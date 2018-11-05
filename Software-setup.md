@@ -8,7 +8,7 @@ Go to the library manager of Arduino IDE (instruction: https://www.arduino.cc/en
 ## 2. Install by adding .ZIP library
 Go to https://github.com/jrowberg/i2cdevlib, download the zip file and unzip. Find MPU6050/ and I2Cdev/ ​in​ the Arduino folder. ​Add their .ZIP library one by one.​
 
-## 3. Add 20MHz board (only for Petoi's dedicated 20MHz board coming with the kit) 
+## 3. Add 20MHz board (only for Petoi's NyBoard board coming with the kit) 
 Add board "Arduino Pro or Pro Mini (5V, 20 MHz) w/ ATmega328P" in Arduino IDE. 
 
 1. Locate the files
