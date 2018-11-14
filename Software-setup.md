@@ -19,7 +19,11 @@ Windows location: C:\Program Files(x86)\Arduino\hardware\arduino\avr\
 
 You should find a **boards.txt** already there. 
 
-2. Make a copy of **boards.txt** in case you want to roll back. Edit **boards.txt** with admin privilege. Insert the **## Arduino Pro or Pro Mini (5V, 20 MHz) w/ ATmega328P** code block. Save and quit your editor. 
+2. Make a copy of **boards.txt** in case you want to roll back. 
+
+You can download my [boards.txt](https://github.com/PetoiCamp/OpenCat/blob/master/Resource/20MHzBoard/boards.txt) file, or:
+
+Edit your **boards.txt** with admin privilege. Find the section of ```pro.name=Arduino Pro or Pro Mini``` and insert the ```## Arduino Pro or Pro Mini (5V, 20 MHz) w/ ATmega328P``` code block. Save and quit your editor. 
 ```
 ##############################################################
 
@@ -68,9 +72,9 @@ pro.menu.cpu.16MHzatmega328.bootloader.file=atmega/ATmegaBOOT_168_atmega328.hex
 pro.menu.cpu.16MHzatmega328.build.mcu=atmega328p
 pro.menu.cpu.16MHzatmega328.build.f_cpu=16000000L
 ```
-3. Download [ATmega328_20MHz.hex](https://github.com/PetoiCamp/OpenCat/tree/master/resources/20MHzBoard) and put it in your Arduino folder ./bootloaders/atmega/. You should see other bootloaders with .hex suffix in the save folder.
+3. Download [ATmega328_20MHz.hex](https://github.com/PetoiCamp/OpenCat/blob/master/Resource/20MHzBoard/bootloaders/atmega/ATmega328_20MHz.hex) and put it in your Arduino folder ./bootloaders/atmega/. You should see other bootloaders with .hex suffix in the save folder.
 
-4. Restart your Arduino IDE. In **Tools->Boards**, select **Arduino Pro or Pro Mini**. You should find **ATmega328P (5V, 20 MHz)** in **Processor** menu.
+4. Restart your Arduino IDE. In **Tools->Boards**, select **Arduino Pro or Pro Mini**. You should find **ATmega328P (5V, 20 MHz)** in **Processor** menu. If you cannot find it, your Arduino IDE may be using another path. Search **boards.txt** in all the folders on your computer. 
 
 ## 4. Download OpenCat
 Download a fresh ​OpenCat repository from GitHub. Open any **testX.ino** sketch with **test** prefix. Choose board as **Arduino Pro or Pro Mini** and​ compile. There should be no error messages. Upload the sketch to your board and you should see messages in the serial monitor. Make sure that your baudrate setting (57600) and board frequency(16MHz or 20MHz) matches with the configuration. 
