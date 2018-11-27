@@ -80,11 +80,11 @@ pro.menu.cpu.16MHzatmega328.build.f_cpu=16000000L
 Download a fresh ​OpenCat repository from GitHub. Open any **testX.ino** sketch with **test** prefix. Choose board as **Arduino Pro or Pro Mini** and​ compile. There should be no error messages. Upload the sketch to your board and you should see messages in the serial monitor. Make sure that your baudrate setting (57600) and board frequency(16MHz or 20MHz) matches with the configuration. 
 
 ## 5. Config Raspberry Pi serial port (optional)
-[A good tutorial on Instructable](https://www.instructables.com/id/Read-and-write-from-serial-port-with-Raspberry-Pi/)
-
 In Pi's terminal, type ```sudo raspi-config```.
 
 Under **Interface** option, find **Serial**. Disabled the serial login shell and enable the serial interface.
+
+[A good tutorial on Instructable](https://www.instructables.com/id/Read-and-write-from-serial-port-with-Raspberry-Pi/)
 
 If you plug Pi into NyBoard's 2x5 socket, the serial should be automatically connected. Otherwise pay attention to the Rx and Tx pins on your own Ai chip, and its voltage rating. The Rx on your chip should connect to the Tx of NyBoard, and Tx should connect to Rx.
 
