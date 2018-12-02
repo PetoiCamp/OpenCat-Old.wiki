@@ -77,7 +77,9 @@ pro.menu.cpu.16MHzatmega328.build.f_cpu=16000000L
 4. Restart your Arduino IDE. In **Tools->Boards**, select **Arduino Pro or Pro Mini**. You should find **ATmega328P (5V, 20 MHz)** in **Processor** menu. If you cannot find it, your Arduino IDE may be using another path. Search **boards.txt** in all the folders on your computer. 
 
 ## 4. Download OpenCat
-Download a fresh ​OpenCat repository from GitHub. Open any **testX.ino** sketch with **test** prefix. Choose board as **Arduino Pro or Pro Mini** and​ compile. There should be no error messages. Upload the sketch to your board and you should see messages in the serial monitor. Make sure that your baudrate setting (57600) and board frequency(16MHz or 20MHz) matches with the configuration. 
+Download a fresh ​OpenCat repository from GitHub. Open any **testX.ino** sketch with **test** prefix. Choose board as **Arduino Pro or Pro Mini** and​ compile. There should be no error messages. Upload the sketch to your board and you should see messages in the serial monitor. Make sure that your baudrate setting (57600) and board frequency(16MHz or 20MHz) matches with the configuration. If there're input prompts, make sure you set "No line ending". Otherwise the invisible '\n' or '\r' characters will confuse the parsing function. 
+
+![serialMonitor](https://github.com/PetoiCamp/OpenCat/blob/master/Resource/Images/serialMonitor.png)
 
 ## 5. Config Raspberry Pi serial port (optional)
 In Pi's terminal, type ```sudo raspi-config```.
