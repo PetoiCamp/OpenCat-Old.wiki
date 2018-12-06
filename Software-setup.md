@@ -8,10 +8,10 @@ Go to the library manager of Arduino IDE (instruction: https://www.arduino.cc/en
 ## 2. Install by adding .ZIP library
 Go to https://github.com/jrowberg/i2cdevlib, download the zip file and unzip. Find MPU6050/ and I2Cdev/ ​in​ the Arduino folder. ​Add their .ZIP library one by one.​
 
-## 3. Add 20MHz board (only for Petoi's NyBoard board coming with the kit) 
+## 3. Add 20MHz board (only for Petoi's 20MHz NyBoard) 
 Add board "Arduino Pro or Pro Mini (5V, 20 MHz) w/ ATmega328P" in Arduino IDE. 
 
-1. Locate the files
+* 1. Locate the files
 
 Mac location: /Users/**UserName**/Library/Arduino15/packages/arduino/hardware/avr/**version#**/
 
@@ -19,7 +19,7 @@ Windows location: C:\Program Files(x86)\Arduino\hardware\arduino\avr\
 
 You should find a **boards.txt** already there. 
 
-2. Make a copy of **boards.txt** in case you want to roll back. 
+* 2. Make a copy of **boards.txt** in case you want to roll back. 
 
 You can download my [boards.txt](https://github.com/PetoiCamp/OpenCat/blob/master/Resource/20MHzBoard/boards.txt) file, or:
 
@@ -72,25 +72,64 @@ pro.menu.cpu.16MHzatmega328.bootloader.file=atmega/ATmegaBOOT_168_atmega328.hex
 pro.menu.cpu.16MHzatmega328.build.mcu=atmega328p
 pro.menu.cpu.16MHzatmega328.build.f_cpu=16000000L
 ```
-3. Download [ATmega328_20MHz.hex](https://github.com/PetoiCamp/OpenCat/blob/master/Resource/20MHzBoard/bootloaders/atmega/ATmega328_20MHz.hex) and put it in your Arduino folder ./bootloaders/atmega/. You should see other bootloaders with .hex suffix in the save folder.
+* 3. Download [ATmega328_20MHz.hex](https://github.com/PetoiCamp/OpenCat/blob/master/Resource/20MHzBoard/bootloaders/atmega/ATmega328_20MHz.hex) and put it in your Arduino folder ./bootloaders/atmega/. You should see other bootloaders with .hex suffix in the save folder.
 
-4. Restart your Arduino IDE. In **Tools->Boards**, select **Arduino Pro or Pro Mini**. You should find **ATmega328P (5V, 20 MHz)** in **Processor** menu. If you cannot find it, your Arduino IDE may be using another path. Search **boards.txt** in all the folders on your computer. 
+* 4. Restart your Arduino IDE. In **Tools->Boards**, select **Arduino Pro or Pro Mini**. You should find **ATmega328P (5V, 20 MHz)** in **Processor** menu. If you cannot find it, your Arduino IDE may be using another path. Search **boards.txt** in all the folders on your computer. 
 
-## 4. Download OpenCat
-Download a fresh ​OpenCat repository from GitHub. Open any **testX.ino** sketch with **test** prefix. Choose board as **Arduino Pro or Pro Mini** and​ compile. There should be no error messages. Upload the sketch to your board and you should see messages in the serial monitor. Make sure that your baudrate setting (57600) and board frequency(16MHz or 20MHz) matches with the configuration. If there're input prompts, make sure you set "No line ending". Otherwise the invisible '\n' or '\r' characters will confuse the parsing function. 
+## 4. Burn the bootloader (only if the bootloader of NyBoard collapsed)
+[What is a bootloader?](https://www.arduino.cc/en/Hacking/Bootloader?from=Tutorial.Bootloader)
 
+Every NyBoard has to go through functionality checks before shipping, so they should already have compatible bootloader installed. However, in rare cases, the bootloader may collapse then you won't be able to upload sketch through Arduino IDE. 
+
+Well, it's not always the bootloader if you cannot upload your sketch:
+
+* 1. Sometimes your USB board will detect a large current draw from a device and deactivate the whole USB service. You will need to restart your USB service, or even reboot your computers;
+ 
+* 2. You need to install the driver for the FTDI USB 2.0 to UART uploader;
+
+* 3. You haven't selected the correct port;
+
+* 4. Bad contacts;
+
+* 5. Bad luck. Tomorrow is another day!
+
+If you really decide to re-burn the bootloader:
+
+1. Select the **ATmega328P (5V, 20 MHz)** board under the Tool tab of Arduino IDE. 
+
+2. Select the correct programmer. You can even use a regular [Arduino as ISP](https://www.arduino.cc/en/Tutorial/ArduinoISP)!
+
+3. Burn bootloader. If it's your first time doing so, wait patiently until you see several percent bars reach 100% and no more messages pop up for one minute.  
+
+![bootloader](https://github.com/PetoiCamp/OpenCat/blob/master/Resource/Images/burnBootloader.png)
+
+## 5. Download OpenCat
+Download a fresh ​OpenCat repository from GitHub. 
+
+Open any **testX.ino** sketch with **test** prefix. (I recommend using **testBuzzer.ino** as your first test sketch)
+
+Choose board as **Arduino Pro or Pro Mini** and​ compile. There should be no error messages. Upload the sketch to your board and you should see messages in the serial monitor. Make sure that your baudrate setting (57600) and board frequency(16MHz or 20MHz) matches with the configuration. 
+
+If there're input prompts, make sure you set "No line ending". Otherwise the invisible '\n' or '\r' characters will confuse the parsing function. 
 ![serialMonitor](https://github.com/PetoiCamp/OpenCat/blob/master/Resource/Images/serialMonitor.png)
 
-## 5. Config Raspberry Pi serial port (optional)
+## 6. Config Raspberry Pi serial port (only if you are going to use Pi as a master controller)
 In Pi's terminal, type ```sudo raspi-config```.
 
 Under **Interface** option, find **Serial**. Disabled the serial login shell and enable the serial interface.
 
 [A good tutorial on Instructable](https://www.instructables.com/id/Read-and-write-from-serial-port-with-Raspberry-Pi/)
 
-If you plug Pi into NyBoard's 2x5 socket, the serial should be automatically connected. Otherwise pay attention to the Rx and Tx pins on your own Ai chip, and its voltage rating. The Rx on your chip should connect to the Tx of NyBoard, and Tx should connect to Rx.
+If you plug Pi into NyBoard's 2x5 socket, their serial ports should be automatically connected at 3.3V. Otherwise pay attention to the Rx and Tx pins on your own AI chip, and its voltage rating. The Rx on your chip should connect to the Tx of NyBoard, and Tx should connect to Rx.
 
 # 2. Arduino IDE as interface
 With the FTDI to USB chip connecting NyBoard and Arduino IDE, you have the ultimate interface to communicate with NyBoard and even change every byte on it. 
 
-I have define a set of serial communication token for NyBoard:
+I have define a set of serial communication protocol for NyBoard:
+![serialProtocol](https://github.com/PetoiCamp/OpenCat/blob/master/Resource/Images/serialProtocol.png)
+
+All the token starts with a single Ascii encoded character to specify its parsing format. 
+
+A master computer (e.g. RasPi) should support all the commands, sometimes encoded in as binary strings. While on the Arduino IDE it's more human readable and are all encoded as Ascii char strings. 
+
+Note: Some behaviors haven't been implemented, such as 'h'. Token 'i' and 'l' still have some bugs.
