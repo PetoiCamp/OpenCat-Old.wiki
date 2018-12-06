@@ -1,5 +1,5 @@
 # Table of Contents
-## In-depth Documentation
+## Documentation
 * [Home](https://github.com/PetoiCamp/OpenCat/wiki)
 * Introduction
 * Framework of hardware
