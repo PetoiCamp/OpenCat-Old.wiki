@@ -1,4 +1,5 @@
 # Table of Contents
+## In-depth Documentation
 * [Home](https://github.com/PetoiCamp/OpenCat/wiki)
 * Introduction
 * Framework of hardware
@@ -8,7 +9,7 @@
 * Sensor fusion and perception
 * Programming movement
 * Behaviors(TBD)
-***
+## Quick Starts
 * [General workflow](https://github.com/PetoiCamp/OpenCat/wiki/General-workflow)
 * [Software setup](https://github.com/PetoiCamp/OpenCat/wiki/Software-setup)
 * [Hardware setup (Nybble)](https://github.com/PetoiCamp/OpenCat/wiki/Assembling-instructions-(nybble-kit))
