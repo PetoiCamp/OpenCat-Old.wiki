@@ -1,1 +1,1 @@
-Copyright (c) 2018 Petoi LLC. 
+Copyright © 2018 Petoi LLC
