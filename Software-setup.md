@@ -130,6 +130,6 @@ I have define a set of serial communication protocol for NyBoard:
 
 All the token starts with a single Ascii encoded character to specify its parsing format. 
 
-A master computer (e.g. RasPi) should support all the commands, sometimes encoded in as binary strings. While on the Arduino IDE it's more human readable and are all encoded as Ascii char strings. 
+The arguments of tokens supported by Arduino IDE's serial monitor are all encoded as Ascii char strings for human readability. While a master computer (e.g. RasPi) supports extra commands, mostly encoded as binary strings for efficient encoding.
 
-Note: Some behaviors haven't been implemented, such as 'h'. Token 'i' and 'l' still have some bugs.
+Note: Some tokens haven't been implemented, such as 'h'. Token 'i' and 'l' still have some bugs.
