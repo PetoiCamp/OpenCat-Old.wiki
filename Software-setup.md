@@ -123,7 +123,7 @@ Under **Interface** option, find **Serial**. Disabled the serial login shell and
 If you plug Pi into NyBoard's 2x5 socket, their serial ports should be automatically connected at 3.3V. Otherwise pay attention to the Rx and Tx pins on your own AI chip, and its voltage rating. The Rx on your chip should connect to the Tx of NyBoard, and Tx should connect to Rx.
 
 # 2. Arduino IDE as interface
-With the FTDI to USB chip connecting NyBoard and Arduino IDE, you have the ultimate interface to communicate with NyBoard and even change every byte on it. 
+With the FTDI to USB converter connecting NyBoard and Arduino IDE, you have the ultimate interface to communicate with NyBoard and even change every byte on it. 
 
 I have define a set of serial communication protocol for NyBoard:
 ![serialProtocol](https://github.com/PetoiCamp/OpenCat/blob/master/Resource/Images/serialProtocol.png)
