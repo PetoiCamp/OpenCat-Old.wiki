@@ -151,9 +151,9 @@ You may need to change to the proper path of your Python binary on the first lin
 ## 3. Use **ardSerial.py** as the commander of Nybble
 You need to unplug the FTDI converter if you want to control Nybble with Pi's serial port.
 
-Typing `./ardSerial.py <args>` is almost equivalent to typing <args> in Arduino's serial monitor. 
+Typing `./ardSerial.py <args>` is almost equivalent to typing `<args>` in Arduino's serial monitor. 
 
-For example, `./ardSerial.py kcr` means call s**k**ill **cr**awl.
+For example, `./ardSerial.py kcr` means "call s**k**ill **cr**awl".
 
 Both **ardSerial.py** and the parsing section in **Nybble.ino** need more implementations to support all the serial commands in the protocol. 
 
