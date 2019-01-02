@@ -1,6 +1,6 @@
 # 1. Downloads and installations
 
-Note: If​ you have previously added other libraries and see error message "XXX library is already installed", ​​​​I would recommend you delete them first (instruction:​​ https://stackoverflow.com/questions/16752806/how-do-i-remove-a-library-from-the-arduino-environment). Due to different configurations of your Arduino IDE installation, if you see any error messages regarding missing libraries during later compiling, just google it and install to your IDE. 
+**Note:** If​ you have previously added other libraries and see error message "XXX library is already installed", ​​​​I would recommend you delete them first (instruction:​​ https://stackoverflow.com/questions/16752806/how-do-i-remove-a-library-from-the-arduino-environment). Due to different configurations of your Arduino IDE installation, if you see any error messages regarding missing libraries during later compiling, just google it and install to your IDE. 
 
 ## 1. Install through library manager
 Go to the library manager of Arduino IDE (instruction: https://www.arduino.cc/en/Guide/Libraries), search and install **Adafruit PWM Servo Driver**, **IRremote** and **QList**. 
@@ -79,7 +79,7 @@ pro.menu.cpu.16MHzatmega328.build.f_cpu=16000000L
 
 * 4. Restart your Arduino IDE. In **Tools->Boards**, select **Arduino Pro or Pro Mini**. You should find **ATmega328P (5V, 20 MHz)** in **Processor** menu. 
 
-* 5. If you cannot find the board, your Arduino IDE may be using another path. Search **boards.txt** in all the folders on your computer. 
+**Note:** If you cannot find the board, your Arduino IDE may be using the **boards.txt** in another path. Search **boards.txt** in all the folders on your computer. Find out the right file that's in effect. 
 
 ## 4. Burn the bootloader (only if the bootloader of NyBoard collapsed)
 [What is a bootloader?](https://www.arduino.cc/en/Hacking/Bootloader?from=Tutorial.Bootloader)
@@ -118,15 +118,6 @@ Choose board as **Arduino Pro or Pro Mini** and​ compile. There should be no e
 If there're input prompts, make sure you set "No line ending". Otherwise the invisible '\n' or '\r' characters will confuse the parsing function. 
 ![serialMonitor](https://github.com/PetoiCamp/OpenCat/blob/master/Resource/Images/serialMonitor.png)
 
-## 6. Config Raspberry Pi serial port (only if you are going to use Pi as a master controller)
-In Pi's terminal, type ```sudo raspi-config```.
-
-Under **Interface** option, find **Serial**. Disabled the serial login shell and enable the serial interface.
-
-[A good tutorial on Instructable](https://www.instructables.com/id/Read-and-write-from-serial-port-with-Raspberry-Pi/)
-
-If you plug Pi into NyBoard's 2x5 socket, their serial ports should be automatically connected at 3.3V. Otherwise pay attention to the Rx and Tx pins on your own AI chip, and its voltage rating. The Rx on your chip should connect to the Tx of NyBoard, and Tx should connect to Rx.
-
 # 2. Arduino IDE as interface
 With the FTDI to USB converter connecting NyBoard and Arduino IDE, you have the ultimate interface to communicate with NyBoard and even change every byte on it. 
 
@@ -135,6 +126,36 @@ I have define a set of serial communication protocol for NyBoard:
 
 All the token starts with a single Ascii encoded character to specify its parsing format. 
 
-The arguments of tokens supported by Arduino IDE's serial monitor are all encoded as Ascii char strings for human readability. While a master computer (e.g. RasPi) supports extra commands, mostly encoded as binary strings for efficient encoding.
+**Note:** Some tokens haven't been implemented, such as 'h'. Token 'i' and 'l' still have some bugs.
 
-Note: Some tokens haven't been implemented, such as 'h'. Token 'i' and 'l' still have some bugs.
+# 3. Raspberry Pi serial port as interface (only if you are going to use Pi as a master controller)
+As shown in the serial protocol, the arguments of tokens supported by Arduino IDE's serial monitor are all encoded as Ascii char strings for human readability. While a master computer (e.g. RasPi) supports extra commands, mostly encoded as binary strings for efficient encoding.
+## 1. Config Raspberry Pi serial port 
+In Pi's terminal, type ```sudo raspi-config```.
+
+Under **Interface** option, find **Serial**. Disabled the serial login shell and enable the serial interface.
+
+[A good tutorial on Instructable](https://www.instructables.com/id/Read-and-write-from-serial-port-with-Raspberry-Pi/)
+
+If you plug Pi into NyBoard's 2x5 socket, their serial ports should be automatically connected at 3.3V. Otherwise pay attention to the Rx and Tx pins on your own AI chip, and its voltage rating. The Rx on your chip should connect to the Tx of NyBoard, and Tx should connect to Rx.
+
+## 2. Change the permission of [ardSerial.py](https://github.com/PetoiCamp/OpenCat/blob/master/SerialMasterPython/ardSerial.py) 
+If you want to run it as bash command, you need to make it executable:
+
+`chmod +x ardSerial.py`
+
+You may need to change to the proper path of your Python binary on the first line: 
+
+`#!/usr/bin/python`
+
+## 3. Use **ardSerial.py** as the commander of Nybble
+You need to unplug the FTDI converter if you want to control Nybble with Pi's serial port.
+
+Typing `./ardSerial.py <args>` is almost equivalent to typing <args> in Arduino's serial monitor. 
+
+For example, `./ardSerial.py kcr` means call s**k**ill **cr**awl.
+
+Both **ardSerial.py** and the parsing section in **Nybble.ino** need more implementations to support all the serial commands in the protocol. 
+
+**Note:** Reduced motion capability when connected to Pi
+I have to mention that with the additional current draw by Pi, Nybble will be less capable for intense movements, such as trot (the token is **ktr**). The system is currently powered by 2S-14500. You may come up with better powering solutions, such as using high drain 7.4 Lipo batteries, or 2S-18650. There're a bunch of considerations to collaborate software and hardware for a balanced performance. With Nybble's tiny body, it's better to serve as a platform for initiate the communication framework and behavior tree rather than a racing beast. 
