@@ -15,6 +15,9 @@ Add board "Arduino Pro or Pro Mini (5V, 20 MHz) w/ ATmega328P" in Arduino IDE.
 
 Mac location: /Users/**UserName**/Library/Arduino15/packages/arduino/hardware/avr/**version#**/
 
+or: /Applications/Arduino.app/Contents/Java/hardware/arduino/avr
+(To access, right click on Arduino.app and choose **Show Package Contents**)
+
 Windows location: C:\Program Files(x86)\Arduino\hardware\arduino\avr\
 
 You should find a **boards.txt** already there. 
@@ -42,7 +45,7 @@ pro.build.variant=eightanaloginputs
 
 ## Arduino Pro or Pro Mini (5V, 20 MHz) w/ ATmega328P
 ## --------------------------------------------------
-pro.menu.cpu.20MHzatmega328=ATmega328P (5V, 20 MHz)
+pro.menu.cpu.20MHzatmega328=ATmega328P (5V, 20 MHz) NyBoard
 
 pro.menu.cpu.20MHzatmega328.upload.maximum_size=30720
 pro.menu.cpu.20MHzatmega328.upload.maximum_data_size=2048
@@ -74,7 +77,9 @@ pro.menu.cpu.16MHzatmega328.build.f_cpu=16000000L
 ```
 * 3. Download [ATmega328_20MHz.hex](https://github.com/PetoiCamp/OpenCat/blob/master/Resource/20MHzBoard/bootloaders/atmega/ATmega328_20MHz.hex) and put it in your Arduino folder ./bootloaders/atmega/. You should see other bootloaders with .hex suffix in the save folder.
 
-* 4. Restart your Arduino IDE. In **Tools->Boards**, select **Arduino Pro or Pro Mini**. You should find **ATmega328P (5V, 20 MHz)** in **Processor** menu. If you cannot find it, your Arduino IDE may be using another path. Search **boards.txt** in all the folders on your computer. 
+* 4. Restart your Arduino IDE. In **Tools->Boards**, select **Arduino Pro or Pro Mini**. You should find **ATmega328P (5V, 20 MHz)** in **Processor** menu. 
+
+* 5. If you cannot find the board, your Arduino IDE may be using another path. Search **boards.txt** in all the folders on your computer. 
 
 ## 4. Burn the bootloader (only if the bootloader of NyBoard collapsed)
 [What is a bootloader?](https://www.arduino.cc/en/Hacking/Bootloader?from=Tutorial.Bootloader)
