@@ -157,5 +157,6 @@ For example, `./ardSerial.py kcr` means "call s**k**ill **cr**awl".
 
 Both **ardSerial.py** and the parsing section in **Nybble.ino** need more implementations to support all the serial commands in the protocol. 
 
-**Note:** Reduced motion capability when connected to Pi
+**Note:** Reduced motion capability when connected to Pi!
+
 I have to mention that with the additional current draw by Pi, Nybble will be less capable for intense movements, such as trot (the token is **ktr**). The system is currently powered by 2S-14500. You may come up with better powering solutions, such as using high drain 7.4 Lipo batteries, or 2S-18650. There're a bunch of considerations to collaborate software and hardware for a balanced performance. With Nybble's tiny body, it's better to serve as a platform for initiate the communication framework and behavior tree rather than a racing beast. 
