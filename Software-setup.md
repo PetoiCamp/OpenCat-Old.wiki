@@ -128,6 +128,10 @@ All the token starts with a single Ascii encoded character to specify its parsin
 
 **Note:** Some tokens haven't been implemented, such as 'h'. Token 'i' and 'l' still have some bugs.
 
+When powering the NyBoard with only USB FTDI, there's obviously charging and uncharging in the servo's capacitor and cause the yellow LED to pulse. However the USB's current is not sufficient to keep the servos working. The servo circuit has to be powered by external batteries to work properly. 
+
+It's ok to connect both FTDI and battery at the same time. You can type in serial commands while the battery is connected. I do notice the USBserial port can be disabled randomly. I think that's due to some peak current draw when servos are working. The computer will shut down the USB port for protection. In that case, you can change the USB port you're connecting to, reset the USB bus, or restart the computer. 
+
 # 3. Raspberry Pi serial port as interface (only if you are going to use Pi as a master controller)
 As shown in the serial protocol, the arguments of tokens supported by Arduino IDE's serial monitor are all encoded as Ascii char strings for human readability. While a master computer (e.g. RasPi) supports extra commands, mostly encoded as binary strings for efficient encoding.
 ## 1. Config Raspberry Pi serial port 
