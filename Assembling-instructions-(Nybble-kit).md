@@ -9,12 +9,16 @@
 
 ## Joint Map
 Nybble's servos are connected to NyBoard's PWM pins symmetrically and resembles the nerves along spinal cord. 
-![jointMap](https://github.com/PetoiCamp/OpenCat/blob/master/Resources/Images/jointIndexNybble.png)
+![jointIndexNybble](https://github.com/PetoiCamp/OpenCat/blob/master/Resources/Images/jointIndexNybble.png)
 Though Nybble doesn't have shoulder roll DoF, those indexes(4~7) are reserved for the full OpenCat framework.
 
 Use **h** for head, **t** for tail, **r** for shoulder roll joint, **s** for shoulder pitch joint, **k** for knee joint, **F** for front, **H** for hind, **L** for left, **R** for right, the full joints map of OpenCat is:
 ![jointMap](https://github.com/PetoiCamp/OpenCat/blob/master/Resources/Images/jointMap.png)
 
 Observe the indexing pattern to connect servos with correct PWM pins. Be careful with the signs. The brown wire of servo is GND, while the GND on NyBoard are along the center line. 
-![jointMap](https://github.com/PetoiCamp/OpenCat/blob/master/Resources/Images/v0_1.png)
+![NyBoardV0_1](https://github.com/PetoiCamp/OpenCat/blob/master/Resources/Images/v0_1.png)
+
+NyBoard needs external power(7.4~12V) to drive the servos. Make sure you understand positive and negative sign on both the NyBoard's power terminal and your power supply. 
+
+![calibration](https://github.com/PetoiCamp/OpenCat/blob/master/Resources/Images/calibration.png)
 
