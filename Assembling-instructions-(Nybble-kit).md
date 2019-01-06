@@ -22,3 +22,5 @@ NyBoard needs external power(7.4~12V) to drive the servos. Make sure you underst
 
 ![calibration](https://github.com/PetoiCamp/OpenCat/blob/master/Resources/Images/calibration.png)
 
+Align the 'L' shaped joint tuner as a parallel reference to avoid reading error. 
+![LTuner](https://github.com/PetoiCamp/OpenCat/blob/master/Resources/Images/LTuner.png)
