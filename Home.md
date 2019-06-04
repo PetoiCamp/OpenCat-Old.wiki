@@ -2,9 +2,9 @@ Welcome to the OpenCat wiki!
 
 OpenCat is a programmable and highly maneuverable robotic cat for STEM education and AI-enhanced services. It was based on open-sourced hardware(Arduino & RaspberryPi) and software(C & Python). 
 
-There's a long way to go from a personal artwork to a mass produced product. Not only technical challanges, but also collaboration, maintenance and finacing are obstacles right in the way. By open-sourcing it, we will also face competetion from both large companies and copycats. 
+There's a long way to go from a personal artwork to a mass produced product. Not only technical challanges, but also collaboration, maintenance and financing are obstacles right in the way. By open-sourcing it, we will also face competetion from both large companies and copycats. 
 
-In the **Projects** tab, there are two topics regarding current project development. Your thoughts and contribution will help to define the future of this cat, improve user experience and eventually benefit the public. 
+OpenCat is now funded by the crowdfunding campaign at [igg.me/at/nybble](https://www.indiegogo.com/projects/nybble-world-s-cutest-open-source-robotic-kitten/x/19191746#/). Nybble is the first commercial kit based on OpenCat. You can find more information at www.petoi.com including a [forum](https://www.petoi.com/forum). 
 
 I will find time to better organize my thoughts and put up this wiki. Check out the **Table of Contents** to find already available information.
 
