@@ -8,6 +8,6 @@ OpenCat is now funded by the crowdfunding campaign at [igg.me/at/nybble](https:/
 
 I will find time to better organize my thoughts and put up this wiki. Check out the **Table of Contents** to find already available information. Currently, the [Instruction for Nybble](https://docs.google.com/document/d/1DPbqiWkSWnGqmX-0FWCXq34XgnmIYZHJG8xMl52ginU/edit) can be considered as one instance of OpenCat framework.
 
-There's a [CatMini repo](https://github.com/borntoleave/catMini) that I used to teach a robotics class. At least one reader has made the cat walk on his own. 
+There's a [CatMini repo](https://github.com/borntoleave/catMini) that I used to teach a robotics class. Several readers have made the cat walk on their own. 
 
 Thanks for your patience!
